@@ -4,22 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set the chosen theme before the first paint, by the same rules as the page's own script.
+      try {
+        const q = new URLSearchParams(location.search).get("theme");
+        const t = q === "light" || q === "dark" ? q : localStorage.getItem("mochi-site-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.dataset.theme = t;
+          document.querySelector("meta[name=color-scheme]").content = t;
+        }
+      } catch {}
+    </script>
     <title>Mochi · a little slime for your desktop</title>
-    <meta name="description" content="Mochi is a free little slime that lives at the bottom of your screen. It wanders, naps, plays and reacts when you poke it, and with your own AI key it chats, reminds you and keeps notes." />
+    <meta name="description" content="Mochi is a free little slime that lives at the bottom of your screen. It wanders, naps, plays and reacts when you poke it. It keeps notes and reminds you too. With your own AI key it also chats." />
     <link rel="icon" href="./icon.png" type="image/png" />
-    <script type="module" crossorigin src="./assets/index-BGgQDEkS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BD2Ysqbk.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/m-plus-rounded-1c-latin-800-normal-941enk6N.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/m-plus-rounded-1c-latin-500-normal-D4L1U0OF.woff2" />
+    <script type="module" crossorigin src="./assets/index-RIgaXxQs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-XqY4j2hV.css">
   </head>
   <body>
     <div id="root"></div>
     <noscript>
       <div class="mk-noscript">
         <h1>A little slime that lives on your desktop.</h1>
-        <p>Mochi wanders along the bottom of your screen, naps, plays and reacts when you poke it. Give it an AI key and it chats, reminds you and keeps notes. Free.</p>
+        <p>Mochi wanders along the bottom of your screen, naps, plays and reacts when you poke it. It keeps notes and reminds you too. Give it an AI key and it also chats. Free.</p>
         <p>
-          <a href="https://github.com/mochi-desktop/mochi-releases/releases/latest/download/Mochi-0.1.0-mac-apple.dmg">Download for a Mac with Apple chip</a> ·
-          <a href="https://github.com/mochi-desktop/mochi-releases/releases/latest/download/Mochi-0.1.0-mac-intel.dmg">Download for a Mac with Intel</a> ·
-          <a href="https://github.com/mochi-desktop/mochi-releases/releases/latest/download/Mochi-0.1.0-windows-setup.exe">Download for Windows</a>
+          <a href="https://github.com/mochi-desktop/mochi-releases/releases/download/v0.1.0/Mochi-0.1.0-mac-apple.dmg">Download for a Mac with Apple chip</a> ·
+          <a href="https://github.com/mochi-desktop/mochi-releases/releases/download/v0.1.0/Mochi-0.1.0-mac-intel.dmg">Download for a Mac with Intel</a> ·
+          <a href="https://github.com/mochi-desktop/mochi-releases/releases/download/v0.1.0/Mochi-0.1.0-windows-setup.exe">Download for Windows</a>
         </p>
         <p>This page needs JavaScript to show Mochi.</p>
       </div>
